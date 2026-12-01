@@ -1,0 +1,20 @@
+{
+  "title": "3004A engineering notebook 2026–2027",
+  "base": "/3004a-engineering-notebook/",
+  "download_name": "3004a-engineering-notebook-2026-2027",
+  "chapters": [
+    { "title": "intro & team", "starts_at": "Engineering Notebook" },
+    { "title": "game & rules analysis", "starts_at": "Game Analysis" },
+    { "title": "background research & early design", "starts_at": "Background Research: Coding" },
+    { "title": "robot 1 · phase 1", "starts_at": "Drivetrain V1" },
+    { "title": "robot 1 · phase 2", "starts_at": "Phase 2 Design Process - Robot 1" },
+    { "title": "robot 1 · phase 3 & wrap-up", "starts_at": "Phase 3 Build Log: August 15-16, 2026" },
+    { "title": "robot 2", "starts_at": "Gantt Chart for the New Robot" }
+  ],
+  "toc_drop": [
+    "Test the lift, Chain Bar, and pivot together, then redo the wiring cleanly."
+  ],
+  "toc_rename": {
+    "Test Lift, Chain Bar, and Claw Pivot all together once wiring is finished.Design: Finite State Machine": "Design: Finite State Machine"
+  }
+}

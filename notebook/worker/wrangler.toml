@@ -1,0 +1,13 @@
+name = "3004a-notebook"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+routes = [
+  { pattern = "alex.li/3004a-engineering-notebook*", zone_name = "alex.li" },
+  { pattern = "www.alex.li/3004a-engineering-notebook*", zone_name = "alex.li" },
+]
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "3004a-notebook"

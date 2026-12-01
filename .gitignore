@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# notebook reader: credentials and generated output
+notebook/.env
+notebook/build/
+notebook/source/
+notebook/cache/

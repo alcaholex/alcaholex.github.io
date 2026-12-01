@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="Team 3004A qwerty's VEX robotics engineering notebook.">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+{{PRELOADS}}
+<style>{{CSS}}</style>
+</head>
+<body>
+<a class="skip" href="#pages">skip to pages</a>
+<header class="bar">
+  <a class="home" href="/" aria-label="alex.li home">alex.li</a>
+  <h1>{{TITLE}}</h1>
+  <form id="jump" class="jump" role="search" aria-label="go to page">
+    <label for="pn">page</label>
+    <input id="pn" name="pn" value="{{FIRST_LABEL}}" autocomplete="off" spellcheck="false" enterkeyhint="go" title="go to page (g)">
+    <span class="of">of {{LAST_LABEL}}</span>
+  </form>
+  <nav class="tools" aria-label="reader tools">
+    <button type="button" data-open="d-toc" title="contents (t)" aria-label="contents"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span>contents</span></button>
+    <button type="button" data-open="d-search" title="search (/)" aria-label="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="M12.5 12.5 17 17"/></svg><span>search</span></button>
+    <button type="button" data-open="d-dl" title="download pdf" aria-label="download pdf"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg><span>pdf</span></button>
+  </nav>
+</header>
+
+<main id="pages" class="pages" tabindex="-1" style="--ar:{{W}}/{{H}}">
+  <section class="pg" data-i="0" id="page-{{FIRST_LABEL}}" aria-label="page {{FIRST_LABEL}}" style="background-image:url({{PH0}})">{{FIRST}}</section>
+</main>
+
+<section class="dl-end" aria-labelledby="dl-end-h">
+  <h2 id="dl-end-h">download</h2>
+  <ul class="dl-list"></ul>
+</section>
+
+<dialog id="d-toc" aria-labelledby="d-toc-h">
+  <div class="dh"><h2 id="d-toc-h">contents</h2><button type="button" class="x" data-close aria-label="close">×</button></div>
+  <div class="db"><p class="note" data-status>loading…</p><ol class="toc"></ol></div>
+</dialog>
+
+<dialog id="d-search" aria-labelledby="d-search-h">
+  <div class="dh"><h2 id="d-search-h">search</h2><button type="button" class="x" data-close aria-label="close">×</button></div>
+  <div class="db">
+    <form id="sf" role="search"><label for="sq" class="sr">search the notebook</label><input id="sq" type="search" placeholder="search the notebook" autocomplete="off" enterkeyhint="search"></form>
+    <p class="note" data-status aria-live="polite"></p>
+    <ol class="results"></ol>
+  </div>
+</dialog>
+
+<dialog id="d-dl" aria-labelledby="d-dl-h">
+  <div class="dh"><h2 id="d-dl-h">download pdf</h2><button type="button" class="x" data-close aria-label="close">×</button></div>
+  <div class="db"><ul class="dl-list"></ul></div>
+</dialog>
+
+<dialog id="d-zoom" class="zoom" aria-label="zoomed page">
+  <button type="button" class="x" data-close aria-label="close zoom">×</button>
+  <div class="zs"></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="meta">{{META}}</script>
+<script>{{JS}}</script>
+</body>
+</html>
