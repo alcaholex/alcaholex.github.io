@@ -1,17 +1,19 @@
 'use client'
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { navScroll } from './navScroll'
+import { SECTIONS, hrefOf } from './sections'
 import * as sfx from './sound'
 
-const navItems = [
-  { href: '/', label: 'home', scrollTo: 'section-1' },
-  { href: '/#section-2', label: 'about', scrollTo: 'section-2' },
-  { href: '/#section-3', label: 'projects', scrollTo: 'section-3' },
-  { href: '/#section-4', label: 'art', scrollTo: 'section-4' },
-]
+const navItems = SECTIONS.map((s) => ({ href: hrefOf(s), label: s.label, scrollTo: s.id }))
+
+// Keeps the address bar on the section in view (/about/, /art/ …) without a
+// Next navigation, which would remount the page and its 3D scenes.
+const syncUrl = (sectionId) => {
+  const item = navItems.find((i) => i.scrollTo === sectionId)
+  if (!item || (window.location.pathname === item.href && !window.location.hash)) return
+  window.history.replaceState(null, '', item.href + window.location.search)
+}
 
 const DOT_BAND = 12
 const DIAGRAM_H = 32
@@ -20,7 +22,6 @@ const FADE_FULL = 'linear-gradient(to bottom, #000 0%, #000 45%, transparent 100
 const FADE_TOP = 'linear-gradient(to bottom, #000 0%, #000 25%, transparent 100%)'
 
 export default function Navbar() {
-  const pathname = usePathname()
   const [activeSection, setActiveSection] = useState('section-1')
   const isNavigating = useRef(false)
   const scrollTimeoutRef = useRef(null)
@@ -64,17 +65,16 @@ export default function Navbar() {
     }
   }, [])
 
-  const isItemActive = useCallback(
-    (item) => activeSection === item.scrollTo && pathname === '/',
-    [activeSection, pathname]
-  )
+  const isItemActive = useCallback((item) => activeSection === item.scrollTo, [activeSection])
 
   const handleNavClick = (e, item) => {
     // e.detail is 0 for keyboard activation; mouse clicks must blur or
     // focus-within holds the labels open.
     if (e.detail > 0) e.currentTarget.blur()
 
-    if (!item.scrollTo || pathname !== '/') return
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    const section = document.getElementById(item.scrollTo)
+    if (!section) return
     e.preventDefault()
 
     if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current)
@@ -84,9 +84,21 @@ export default function Navbar() {
 
     sfx.navTo(navItems.indexOf(item), true)
 
-    const section = document.getElementById(item.scrollTo)
-    if (section) smoothScrollTo(section)
+    syncUrl(item.scrollTo)
+    smoothScrollTo(section)
   }
+
+  // Legacy /#section-N links; the path routes (/about/ …) land via layout.js.
+  useEffect(() => {
+    const hash = window.location.hash.slice(1)
+    if (!navItems.some((i) => i.scrollTo === hash)) return
+    isNavigating.current = true
+    setActiveSection(hash)
+    smoothScrollTo(0, { immediate: true })
+    const el = document.getElementById(hash)
+    if (el) smoothScrollTo(el)
+    syncUrl(hash)
+  }, [smoothScrollTo])
 
   useEffect(() => {
     const updateActiveSection = () => {
@@ -99,6 +111,7 @@ export default function Navbar() {
       }
 
       setActiveSection(current)
+      syncUrl(current)
     }
 
     updateActiveSection()
@@ -129,18 +142,7 @@ export default function Navbar() {
       window.removeEventListener('resize', handleScroll)
       if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current)
     }
-  }, [pathname])
-
-  useEffect(() => {
-    if (pathname !== '/') return
-    const hash = window.location.hash.slice(1)
-    if (!hash) return
-    isNavigating.current = true
-    setActiveSection(hash)
-    smoothScrollTo(0, { immediate: true })
-    const el = document.getElementById(hash)
-    if (el) smoothScrollTo(el)
-  }, [pathname, smoothScrollTo])
+  }, [])
 
   const activeIndex = Math.max(0, navItems.findIndex(isItemActive))
 
@@ -227,11 +229,9 @@ export default function Navbar() {
         {navItems.map((item, i) => {
           const isActive = isItemActive(item)
           return (
-            <Link
+            <a
               key={item.label}
               href={item.href}
-
-              scroll={item.href.includes('#') ? false : undefined}
               onClick={(e) => handleNavClick(e, item)}
               aria-current={isActive ? 'page' : undefined}
 
@@ -261,7 +261,7 @@ export default function Navbar() {
               >
                 {item.label}
               </span>
-              </Link>
+              </a>
             )
           })}
         </div>

@@ -4,6 +4,11 @@ import { preload } from "react-dom";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import GlassCursor from "../components/GlassCursor";
+import { SECTIONS } from "../components/sections";
+
+const SECTION_IDS = JSON.stringify(
+  Object.fromEntries(SECTIONS.filter((s) => s.path).map((s) => [s.path, s.id]))
+);
 
 const fallback = Arimo({
   variable: "--font-display",
@@ -55,6 +60,12 @@ export default function RootLayout({ children }) {
         />
         <Navbar />
         {children}
+        {/* /about/, /art/ … land on their section before first paint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var i=${SECTION_IDS}[location.pathname.split('/')[1]],e=i&&document.getElementById(i);if(e)e.scrollIntoView()}catch(e){}`,
+          }}
+        />
         <GlassCursor />
       </body>
     </html>

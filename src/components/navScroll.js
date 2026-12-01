@@ -1,4 +1,4 @@
-// Marks a navbar section jump in flight; SlideInSection reads it to tell a
+// Marks a navbar section jump in flight; SnapSection reads it to tell a
 // passing navigation from a user swipe. Deadline self-clears because a jump
 // landing where the page already sits emits no scroll events.
 let timer = 0
